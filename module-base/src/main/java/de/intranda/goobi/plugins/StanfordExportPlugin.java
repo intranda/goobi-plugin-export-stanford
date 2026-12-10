@@ -12,7 +12,6 @@ import java.util.concurrent.TimeUnit;
 
 import org.apache.commons.configuration.HierarchicalConfiguration;
 import org.apache.commons.configuration.XMLConfiguration;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.apache.pdfbox.io.IOUtils;
 import org.apache.pdfbox.multipdf.PDFMergerUtility;
 import org.goobi.beans.GoobiProperty;
@@ -27,6 +26,7 @@ import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
 
 import de.sub.goobi.config.ConfigPlugins;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.helper.Helper;
 import de.sub.goobi.helper.NIOFileUtils;
 import de.sub.goobi.helper.StorageProvider;
@@ -89,7 +89,7 @@ public class StanfordExportPlugin implements IExportPlugin, IPlugin {
 
         problems = new ArrayList<>();
         XMLConfiguration config = ConfigPlugins.getPluginConfig(getTitle());
-        config.setExpressionEngine(new XPathExpressionEngine());
+        config.setExpressionEngine(new SafeXPathExpressionEngine());
         String tempDestination = config.getString("tempDestination", "");
         destination = config.getString("destination", "/tmp");
         String endpoint = config.getString("endpoint", "accession");
@@ -386,7 +386,7 @@ public class StanfordExportPlugin implements IExportPlugin, IPlugin {
     public static void main(String[] args) {
 
         XMLConfiguration config = ConfigPlugins.getPluginConfig("intranda_export_stanford");
-        config.setExpressionEngine(new XPathExpressionEngine());
+        config.setExpressionEngine(new SafeXPathExpressionEngine());
         String tempDestination = config.getString("tempDestination", "");
         String destination = config.getString("destination", "/tmp");
         String endpoint = config.getString("endpoint", "accession");
